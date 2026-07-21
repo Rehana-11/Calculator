@@ -1,17 +1,21 @@
 const display = document.getElementById("display");
+const buttons = document.querySelectorAll("button");
 
-function appendValue(value) {
-    display.value += value;
-}
+buttons.forEach(button => {
+    button.addEventListener("click", function () {
 
-function clearDisplay() {
-    display.value = "";
-}
+        let value = this.innerText;
 
-function calculate() {
-    try {
-        display.value = eval(display.value);
-    } catch {
-        display.value = "Error";
-    }
-}
+        if (value === "=") {
+            try {
+                display.value = eval(display.value);
+            } catch {
+                display.value = "Error";
+            }
+        }
+        else {
+            display.value += value;
+        }
+
+    });
+});
